@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════
+   KEYFRAMES
+   ════════════════════════════════════════════════ */
+
+@keyframes shimmer-gold {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float-orb {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.18; }
+  33%       { transform: translateY(-28px) scale(1.06); opacity: 0.26; }
+  66%       { transform: translateY(14px) scale(0.96); opacity: 0.14; }
+}
+
+@keyframes float-orb-alt {
+  0%, 100% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.12; }
+  40%       { transform: translateY(22px) translateX(-18px) scale(1.08); opacity: 0.22; }
+  70%       { transform: translateY(-16px) translateX(12px) scale(0.94); opacity: 0.16; }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes steam-rise {
+  0%   { transform: translateY(0) scaleX(1); opacity: 0; }
+  15%  { opacity: 0.15; }
+  80%  { opacity: 0.08; }
+  100% { transform: translateY(-120px) scaleX(0.6); opacity: 0; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* ════════════════════════════════════════════════
+   THÈME — Les Bains d'Athis
+   Direction éditoriale : luxe oriental, silence graphique
+   ════════════════════════════════════════════════ */
+
+@theme {
+  --color-ink:         #060c1e;
+  --color-navy:        #0d1b3e;
+  --color-navy-mid:    #0a1530;
+  --color-navy-light:  #142558;
+
+  --color-gold:        #c9a84c;
+  --color-gold-light:  #e8c96a;
+
+  --color-cream:       #f0ece3;
+  --color-cream-muted: #b8ae9c;
+  --color-cream-dim:   #6b6358;
+
+  /* Typographies */
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans:    var(--font-dm), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ════════════════════════════════════════════════
+   BASE
+   ════════════════════════════════════════════════ */
+
+:root { color-scheme: dark; }
+html  { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Pattern marocain — très discret, plus grand, moins fréquent */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='139'%3E%3Cpath d='M40 0l40 23.1v46.2L40 92.4 0 69.3V23.1zM40 5L5 25.2v41.5L40 87l35-20.3V25.2zM40 16l27 15.6v31.2L40 78.4 13 62.8V31.6z' fill='none' stroke='%23c9a84c' stroke-width='0.3' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar         { width: 4px; }
+::-webkit-scrollbar-track   { background: var(--color-ink); }
+::-webkit-scrollbar-thumb   { background: var(--color-gold); border-radius: 2px; }
+
+::selection { background: var(--color-gold); color: var(--color-navy); }
+
+:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ════════════════════════════════════════════════
+   UTILITAIRES ÉDITORIAUX
+   ════════════════════════════════════════════════ */
+
+@layer components {
+
+  /* Gradient texte doré — shimmer animé */
+  .text-gold-gradient {
+    background: linear-gradient(120deg, #a07830 0%, #c9a84c 25%, #f0d878 50%, #c9a84c 75%, #a07830 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer-gold 5s ease-in-out infinite;
+  }
+
+  /* Lien texte éditorial — underline fine qui grandit au hover */
+  .link-editorial {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-cream-muted);
+    border-bottom: 1px solid rgb(240 236 227 / 0.18);
+    padding-bottom: 2px;
+    transition: color 0.3s var(--ease-luxury), border-color 0.3s var(--ease-luxury);
+    cursor: pointer;
+  }
+  .link-editorial:hover {
+    color: var(--color-cream);
+    border-bottom-color: rgb(240 236 227 / 0.5);
+  }
+
+  /* Ligne dorée — accent unique, utilisée une fois par section */
+  .gold-rule {
+    display: block;
+    width: 64px;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  /* Séparateur horizontal pleine largeur — très fin */
+  .rule-thin {
+    border: none;
+    border-top: 1px solid rgb(240 236 227 / 0.08);
+  }
+
+  /* Numéro de section en filigrane */
+  .section-number {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: rgb(240 236 227 / 0.04);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* Bouton CTA principal — or animé */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 2.4rem;
+    background: linear-gradient(110deg, #c9a84c 0%, #f0d878 50%, #c9a84c 100%);
+    background-size: 200% auto;
+    color: #060c1e;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background-position 0.5s var(--ease-luxury), transform 0.3s var(--ease-luxury), box-shadow 0.3s;
+    cursor: pointer;
+    border: none;
+    border-radius: 1px;
+    text-decoration: none;
+  }
+  .btn-gold:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgb(201 168 76 / 0.3);
+  }
+
+  /* Badge promo — sobre */
+  .badge-promo {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    border: 1px solid rgb(201 168 76 / 0.45);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+}
